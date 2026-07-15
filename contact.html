@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Cesar Vincy Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+            margin-top: 40px;
+        }
+
+        .contact-info h3 {
+            color: var(--text-pure-white);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-details p {
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        .contact-form {
+            background-color: var(--bg-dark-secondary);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-pure-white);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--bg-dark-primary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-pure-white);
+            border-radius: 4px;
+            font-family: var(--font-stack);
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-cyan);
+            outline: none;
+        }
+
+        .btn-submit {
+            background-color: transparent;
+            color: var(--accent-cyan);
+            border: 2px solid var(--accent-cyan);
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent-cyan);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 234, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-links">
+            <a href="index.html" class="nav-item">Accueil</a>
+            <a href="projets.html" class="nav-item">Projets</a>
+            <a href="contact.html" class="nav-item active">Contact</a>
+        </div>
+        <div class="nav-contact">
+            <span>📱 509-39495078</span>
+        </div>
+    </nav>
+
+    <main class="section">
+        <h2 class="section-title">CONTACT</h2>
+        
+        <div class="contact-container">
+            
+            <div class="contact-info">
+                <h3>Restons en contact</h3>
+                <p style="margin-bottom: 25px;">
+                    Vous avez un projet en tête, une opportunité d'alternance ou une question technique ? 
+                    N'hésitez pas à remplir le formulaire ou à utiliser les informations directes ci-dessous. 
+                    Je vous répondrai dans les plus brefs délais.
+                </p>
+                
+                <div class="contact-details">
+                    <p>📧 <span class="accent-text">cesar911.vincy@gmail.com</span></p>
+                    <p>📱 <span class="text-pure-white">509-39495078</span></p>
+                    <p>📍 <span class="text-muted">Brouette #38</span></p>
+                </div>
+
+                <div class="hero-socials" style="position: static; margin-top: 40px;">
+                    <a href="#" target="_blank">Behance</a>
+                    <a href="#" target="_blank">Facebook</a>
+                    <a href="#" target="_blank">LinkedIn</a>
+                    <a href="#" target="_blank">GitHub</a>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form id="main-contact-form" action="#" method="POST" onsubmit="envoyerMessage(event)">
+                    
+                    <div class="form-group">
+                        <label for="name">Nom Complet</label>
+                        <input type="text" id="name" required placeholder="Votre nom...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Adresse Email</label>
+                        <input type="email" id="email" required placeholder="Votre adresse email...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Votre Message</label>
+                        <textarea id="message" rows="5" required placeholder="Écrivez votre message ici..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Envoyer le message</button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        function envoyerMessage(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            alert(`Merci ${name} ! Votre message a été simulé avec succès pour le projet SFST2026.`);
+            document.getElementById('main-contact-form').reset();
+        }
+    </script>
+</body>
+</html>

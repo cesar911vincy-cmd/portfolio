@@ -1,0 +1,463 @@
+/* ==========================================================================
+   1. VARIABLES ET CONFIGURATION GLOBALE
+   ========================================================================== */
+:root {
+    --bg-dark-primary: #0a0c10;    /* Fond noir profond */
+    --bg-dark-secondary: #121620;  /* Éléments de cartes ou sections alternées */
+    --accent-cyan: #00eaff;        /* Cyan électrique pour l'interactivité */
+    --text-pure-white: #ffffff;    /* Titres et textes importants */
+    --text-muted-gray: #94a3b8;    /* Paragraphes et descriptions */
+    --navbar-height: 70px;
+    --font-stack: 'Inter', 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg-dark-primary);
+    color: var(--text-muted-gray);
+    font-family: var(--font-stack);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Liens et éléments interactifs génériques */
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   2. BARRE DE NAVIGATION (NAVBAR)
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--navbar-height);
+    background-color: rgba(10, 12, 16, 0.95);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10%;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-item {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted-gray);
+}
+
+.nav-item:hover, .nav-item.active {
+    color: var(--accent-cyan);
+}
+
+.nav-contact {
+    font-size: 0.9rem;
+    color: var(--text-pure-white);
+    letter-spacing: 0.5px;
+}
+
+/* Espacement global pour éviter la superposition sous la navbar fixée */
+.section {
+    padding: 100px 10%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   3. SECTION 1 : HERO SECTION
+   ========================================================================== */
+.hero-section {
+    background: linear-gradient(rgba(10, 12, 16, 0.85), rgba(10, 12, 16, 0.85)), 
+                url('../assets/images/workspace-bg.jpg') no-repeat center center/cover;
+    position: relative;
+    padding-top: var(--navbar-height);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-title {
+    font-size: 4.5rem;
+    font-weight: 700;
+    color: var(--text-pure-white);
+    line-height: 1.1;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.accent-text {
+    color: var(--accent-cyan);
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: var(--text-muted-gray);
+    font-weight: 300;
+    margin-bottom: 40px;
+    letter-spacing: 0.5px;
+}
+
+/* Boutons fantômes (Ghost Buttons) du modèle */
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.btn-ghost {
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-pure-white);
+}
+
+.btn-ghost:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    box-shadow: 0 0 15px rgba(0, 234, 255, 0.2);
+}
+
+/* Socle icônes réseaux sociaux */
+.hero-socials {
+    position: absolute;
+    bottom: 40px;
+    left: 10%;
+    display: flex;
+    gap: 25px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.hero-socials a:hover {
+    color: var(--accent-cyan);
+}
+
+/* ==========================================================================
+   4. SECTION 2 : ABOUT SECTION
+   ========================================================================== */
+.about-section {
+    background-color: var(--bg-dark-secondary);
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-pure-white);
+    position: relative;
+    margin-bottom: 5px;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent-cyan);
+    margin-top: 5px;
+}
+
+.about-email {
+    display: inline-block;
+    color: var(--accent-cyan);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.about-description {
+    font-size: 1.1rem;
+    color: var(--text-muted-gray);
+    text-align: justify;
+    margin-bottom: 40px;
+}
+
+.about-location p {
+    font-size: 1rem;
+    color: var(--text-pure-white);
+}
+
+.about-location .text-muted {
+    color: var(--text-muted-gray);
+    font-size: 0.9rem;
+    margin-top: 2px;
+}
+
+/* Bloc d'image - Contrainte portrait noir et blanc */
+.profile-container {
+    width: 100%;
+    max-width: 450px;
+    height: 450px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.profile-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.about-image-placeholder:hover {
+    filter: grayscale(0%); /* Revient en couleur au survol pour l'interactivité */
+}
+
+/* ==========================================================================
+   5. SECTION 3 : RESUME SECTION (COMPÉTENCES & CURRICULUM)
+   ========================================================================== */
+.resume-section {
+    background-color: var(--bg-dark-primary);
+}
+
+.resume-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.column-title {
+    font-size: 1.2rem;
+    color: var(--text-pure-white);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+}
+
+/* Sliders de compétences (Bars) */
+.skill-item {
+    margin-bottom: 20px;
+}
+
+.skill-item label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-pure-white);
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--accent-cyan);
+    border-radius: 2px;
+    position: relative;
+}
+
+/* Petit rond curseur rappelant la maquette */
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    right: -4px;
+    top: -4px;
+    width: 12px;
+    height: 12px;
+    background-color: var(--accent-cyan);
+    border: 2px solid var(--bg-dark-primary);
+    border-radius: 50%;
+}
+
+/* Frise Chronologique (Timeline) */
+.timeline {
+    border-left: 2px solid rgba(255, 255, 255, 0.1);
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.timeline-item {
+    position: relative;
+}
+
+.timeline-date {
+    display: inline-block;
+    background-color: var(--bg-dark-secondary);
+    color: var(--accent-cyan);
+    border: 1px solid var(--accent-cyan);
+    padding: 2px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 12px;
+    margin-bottom: 8px;
+}
+
+/* Point d'ancrage sur la ligne */
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -27px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    background-color: var(--accent-cyan);
+    border-radius: 50%;
+}
+
+.timeline-content h4 {
+    color: var(--text-pure-white);
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.timeline-content p {
+    font-size: 0.9rem;
+}
+
+/* Services et listes */
+.services-list {
+    list-style: none;
+}
+
+.services-list li {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    position: relative;
+    padding-left: 15px;
+}
+
+.services-list li::before {
+    content: '▪';
+    color: var(--accent-cyan);
+    position: absolute;
+    left: 0;
+}
+
+/* Grille des Centres d'intérêt */
+.hobbies-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.hobby-item {
+    background-color: var(--bg-dark-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    text-align: center;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: var(--text-pure-white);
+}
+
+.hobby-item span {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8rem;
+    color: var(--text-muted-gray);
+}
+
+
+/* ==========================================================================
+   6. RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+
+/* Tablettes & Petits Écrans Portables (max-width: 1024px) */
+@media (max-width: 1024px) {
+    .resume-grid {
+        grid-template-columns: 1fr 1fr; /* Passage à deux colonnes */
+    }
+}
+
+/* Écrans Smartphones Référant au Cahier des charges (max-width: 768px) */
+@media (max-width: 768px) {
+    html {
+        font-size: 14px; /* Réduction proportionnelle de la police */
+    }
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .section {
+        padding: 80px 5%;
+    }
+
+    /* Hero Responsive */
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* About Responsive */
+    .about-container {
+        grid-template-columns: 1fr; /* Passage en bloc unique vertical */
+        gap: 30px;
+    }
+
+    .about-image-block {
+        order: -1; /* L'image passe au-dessus du texte sur mobile */
+    }
+
+    .about-image-placeholder {
+        height: 300px;
+    }
+
+    /* Resume & Compétences Responsive */
+    .resume-grid {
+        grid-template-columns: 1fr; /* Empilement complet des 3 colonnes */
+        gap: 40px;
+    }
+}

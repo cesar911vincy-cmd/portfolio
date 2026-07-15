@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Projets | SFSTWebClient2026</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        
+        .project-card {
+            background-color: var(--bg-dark-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        .app-container {
+            background-color: rgba(10, 12, 16, 0.6);
+            border: 1px dashed var(--accent-cyan);
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 20px;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        /* Style spécifique ToDo */
+        .todo-input-group {
+            display: flex;
+            width: 100%;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .todo-input-group input {
+            flex: 1;
+            padding: 10px;
+            background: #0a0c10;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-radius: 4px;
+        }
+        .todo-input-group input:focus {
+            border-color: var(--accent-cyan);
+            outline: none;
+        }
+        .btn-app {
+            background-color: var(--accent-cyan);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+        .todo-list {
+            width: 100%;
+            list-style: none;
+        }
+        .todo-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.02);
+            padding: 10px;
+            margin-bottom: 8px;
+            border-left: 3px solid var(--accent-cyan);
+            border-radius: 4px;
+        }
+        .delete-btn {
+            background: #ff4a4a;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        #quote-text {
+            font-style: italic;
+            font-size: 1.2rem;
+            text-align: center;
+            color: var(--text-pure-white);
+            margin-bottom: 10px;
+        }
+        #quote-author {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    
+    <nav class="navbar">
+        <div class="nav-links">
+            <a href="index.html" class="nav-item">Accueil</a>
+            <a href="projets.html" class="nav-item active">Projets</a>
+            <a href="contact.html" class="nav-item">Contact</a>
+        </div>
+        <div class="nav-contact">
+            <span>📱 509-39495078 </span>
+        </div>
+    </nav>
+
+    
+    <main class="section">
+        <h2 class="section-title" style="margin-bottom: 40px;">PROJETS ACADÉMIQUES</h2>
+
+    
+        <div class="project-card">
+            <h3 class="accent-text">01. Générateur de Citations Aléatoires</h3>
+            <p style="margin-top: 10px;">Application connectée à une API REST (DummyJSON) récupérant des citations de manière asynchrone grâce à l'API Fetch de JavaScript.</p>
+            
+            <div class="app-container">
+                <p id="quote-text">"Cliquez sur le bouton pour charger une citation."</p>
+                <p id="quote-author"></p>
+                <button id="new-quote-btn" class="btn-app" style="margin-top: 20px;">Nouvelle citation</button>
+            </div>
+        </div>
+
+    
+        <div class="project-card">
+            <h3 class="accent-text">02. ToDo Liste Personnelle</h3>
+            <p style="margin-top: 10px;">Gestionnaire de tâches avec manipulation dynamique du DOM et persistance des données via le LocalStorage du navigateur.</p>
+            
+            <div class="app-container" style="justify-content: flex-start; align-items: stretch;">
+                <div class="todo-input-group">
+                    <input type="text" id="todo-input" placeholder="Ajouter une tâche à faire...">
+                    <button id="todo-btn" class="btn-app">Ajouter</button>
+                </div>
+                <ul id="todo-list" class="todo-list">
+                
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <div class="project-card">
+
+    <h3 class="accent-text"> Gestion d'entreprise en Python</h3>
+    
+
+    <p style="margin-top: 10px;">
+        Développement d'un script Python permettant de gérer quelques entreprises. 
+        L'application utilise des donnees pour stocker les détails des entreprises et propose des fonctions d'ajouter et de rechercher des employees.
+    </p>
+    
+
+    <div class="project-tech-tags" style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <span style="background: #121620; border: 1px solid var(--accent-cyan); color: var(--accent-cyan); padding: 4px 12px; border-radius: 15px; font-size: 0.8rem;">Python</span>
+        <span style="background: #121620; border: 1px solid var(--accent-cyan); color: var(--accent-cyan); padding: 4px 12px; border-radius: 15px; font-size: 0.8rem;">Structures de Données</span>
+    </div>
+
+    
+    <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; align-items: center;">
+        
+    
+        <div style="background-color: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 6px; height: 180px; overflow: hidden;">
+            <img src="assets/projet_django.png" alt="Capture d'écran Script Python" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        
+
+        <div>
+            <p style="font-size: 0.95rem; margin-bottom: 15px;">
+                Ce projet démontre la manipulation des listes et des dictionnaires ainsi que la gestion des entrées utilisateurs en ligne de commande.
+            </p>
+            <a href="https://github.com/votre-pseudo" target="_blank" class="btn-app" style="display: inline-block; text-align: center;">Voir le code source</a>
+
+
+    <script src="js/quotes.js"></script>
+    <script src="js/todo.js"></script>
+</body>
+</html>
